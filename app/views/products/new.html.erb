@@ -1,0 +1,17 @@
+<h1>商品登録</h1>
+
+<%= form_with model: @product, local: true do |f| %>
+  <p>
+    <%= f.label :name, '商品名' %><br>
+    <%= f.text_field :name %>
+  </p>
+
+  <p>
+    <%= f.label :price, '価格' %><br>
+    <%= f.number_field :price %>
+  </p>
+
+  <%= f.submit '登録' %>
+<% end %>
+
+<%= link_to '戻る', products_path %>

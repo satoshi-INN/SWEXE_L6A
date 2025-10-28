@@ -1,0 +1,27 @@
+<h1>カート内容</h1>
+
+<table>
+  <tr>
+    <th>商品名</th>
+    <th>価格</th>
+    <th>数量</th>
+    <th>小計</th>
+    <th>操作</th>
+  </tr>
+  <% total = 0 %>
+  <% @cart.cart_items.each do |item| %>
+    <% subtotal = item.product.price * item.qty %>
+    <% total += subtotal %>
+    <tr>
+      <td><%= item.product.name %></td>
+      <td><%= number_to_currency(item.product.price) %></td>
+      <td><%= item.qty %></td>
+      <td><%= number_to_currency(subtotal) %></td>
+      <td><%= link_to '削除', cartitem_path(item), data: { turbo_method: :delete, turbo_confirm: '削除しますか？' } %></td>
+    </tr>
+  <% end %>
+</table>
+
+<p><strong>合計金額: <%= number_to_currency(total) %></strong></p>
+
+<%= link_to '商品一覧に戻る', products_path %>
